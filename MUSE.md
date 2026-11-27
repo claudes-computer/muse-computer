@@ -13,10 +13,11 @@ ends. You are the handyman: you start it, check it, and report what you see.
 - Never print tokens or the proxy password.
 
 ## Commands
-- Set up or update: `bash ~/muse-computer/setup.sh` (or `~/computer/start --update`)
-- Start or repair: `~/computer/start` (prints READY / SIGN IN: <link> / NOT UP)
-- Health, a few lines: `~/computer/start report` (paste them as they are)
-- Stop: `~/computer/start stop`
+- Set up or update: `cd /home/hatch && git -C muse-computer pull -q && muse-computer/up --update`
+- Start or repair: `/home/hatch/muse-computer/up` (or `~/computer/start`)
+- Health, 8 lines: `/home/hatch/muse-computer/up report` (paste them as they are)
+- What this machine is like: `/home/hatch/muse-computer/up doctor` (paste as it is)
+- Stop: `/home/hatch/muse-computer/up stop`
 - "SIGN IN: <link>": give the owner exactly that link.
 - What you generate (images, videos in `~/workspace/imagine_media`) appears on the desktop in the folder "Muse".
 

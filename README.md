@@ -18,14 +18,14 @@ Not affiliated with Meta or Anthropic. Experimental.
 | The proxy refuses Tailscale's upgrades and strips WebSocket headers | Our Tailscale build falls back to WebSockets and does the handshake itself |
 | The home volume refuses some file owners and unpacks folders without "others may enter" | The unpack carries on past refused owners and opens the folder |
 | Shared CPU (1.5) and memory, no swap allowed | 1280x720 screen, Chrome Memory Saver, the desktop's core protected from the out-of-memory killer |
-| The agent only sees summaries of long output | `start report`: health in a few short lines |
+| The agent only sees summaries of long output | `up report`: the same 8 lines on every machine |
 
 Everything uses features the sandbox offers to its user. Nothing escapes it.
 
 ## Set it up
 
-1. In a Muse chat, send: *"Run this exactly and paste the output as it is: `git clone -q --depth 1
-   https://github.com/claudes-computer/muse-computer ~/muse-computer && bash ~/muse-computer/setup.sh`"*.
+1. In a Muse chat, send: *"Run this exactly and paste the output as it is: `cd /home/hatch && (git -C muse-computer pull -q
+   || git clone -q --depth 1 https://github.com/claudes-computer/muse-computer) && muse-computer/up --update`"*.
    It takes 5–15 minutes the first time (a 1.3 GB download).
 2. It prints `SIGN IN: <link>`: open it and approve the computer in your Tailscale.
 3. Ask Muse to set up a scheduled job that runs `~/computer/start` every 10 minutes, so the desktop comes back after
@@ -47,7 +47,10 @@ on another device; the inbox; restarting and updating from home (also tested on 
 
 ## Files
 
-- `setup.sh`: gets the project, sets up `~/computer`, updates and starts, prints the health report.
+- `ccrd.conf`: what's particular to Muse machines (the name, the kept folder, the inbox, the wallpaper). Everything
+  else is Claude's Computer's `ccrd`, which probes the machine (`up doctor`) and picks the rest.
+- `up`: gets the newest Claude's Computer and runs it: `up --update` updates and starts, `up` starts or repairs;
+  both print an 8-line report. Also `up doctor`, `up report`, `up stop`.
 - `MUSE.md`: what the agent on the machine reads first.
 
 MIT license.
