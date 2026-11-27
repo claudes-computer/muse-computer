@@ -1,5 +1,7 @@
 # Muse Computer
 
+![Muse's Computer](wallpaper.png)
+
 **A real desktop computer on Meta AI's Muse agent machine, on your own private network.** Your TV, phone or laptop
 shows it, and it keeps running when the agent isn't. Sibling of [Claude's Computer](https://github.com/claudes-computer/claudes-computer)
 and [Codex Computer](https://github.com/claudes-computer/codex-computer).

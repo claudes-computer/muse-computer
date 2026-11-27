@@ -11,7 +11,7 @@ cd "$H" && if [ -d "$R/.git" ]; then $G fetch -q --depth 1 origin main && $G res
   else git clone -q --depth 1 https://github.com/claudes-computer/claudes-computer "$R"; fi \
   || { echo "FAILED: couldn't get the project"; exit 1; }
 echo "project at $($G log -1 --format=%h)"
-export CCRD_TS_SSH=1 CCRD_INBOX=${CCRD_INBOX:-$H/workspace/imagine_media} CCRD_INBOX_NAME=${CCRD_INBOX_NAME:-Muse}
+export CCRD_WALLPAPER=${CCRD_WALLPAPER:-$H/muse-computer/wallpaper.png} CCRD_TS_SSH=1 CCRD_INBOX=${CCRD_INBOX:-$H/workspace/imagine_media} CCRD_INBOX_NAME=${CCRD_INBOX_NAME:-Muse}
 bash "$R/cloud/keep-in-home.sh" "${1:-muse}" >/dev/null 2>&1
 "$H/computer/start" --update
 "$H/computer/start" report
