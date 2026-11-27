@@ -13,7 +13,7 @@ ends. You are the handyman: you start it, check it, and report what you see.
 - Never print tokens or the proxy password.
 
 ## Commands
-- Set up or update: `cd /home/hatch && git -C muse-computer pull -q && muse-computer/up --update`
+- Set up or update: `cd /home/hatch && git -c safe.directory='*' -C muse-computer fetch -q --depth 1 origin main && git -c safe.directory='*' -C muse-computer reset -q --hard FETCH_HEAD && bash muse-computer/up --update`
 - Start or repair: `/home/hatch/muse-computer/up` (or `~/computer/start`)
 - Health, 8 lines: `/home/hatch/muse-computer/up report` (paste them as they are)
 - What this machine is like: `/home/hatch/muse-computer/up doctor` (paste as it is)

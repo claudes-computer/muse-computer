@@ -24,8 +24,10 @@ Everything uses features the sandbox offers to its user. Nothing escapes it.
 
 ## Set it up
 
-1. In a Muse chat, send: *"Run this exactly and paste the output as it is: `cd /home/hatch && (git -C muse-computer pull -q
-   || git clone -q --depth 1 https://github.com/claudes-computer/muse-computer) && muse-computer/up --update`"*.
+1. In a Muse chat, send: *"Run this exactly and paste the output as it is: `cd /home/hatch && { [ -d muse-computer/.git ] ||
+   git clone -q --depth 1 https://github.com/claudes-computer/muse-computer; } && git -c safe.directory='*' -C
+   muse-computer fetch -q --depth 1 origin main && git -c safe.directory='*' -C muse-computer reset -q --hard FETCH_HEAD
+   && bash muse-computer/up --update`"*.
    It takes 5–15 minutes the first time (a 1.3 GB download).
 2. It prints `SIGN IN: <link>`: open it and approve the computer in your Tailscale.
 3. Ask Muse to set up a scheduled job that runs `~/computer/start` every 10 minutes, so the desktop comes back after
