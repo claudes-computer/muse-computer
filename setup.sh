@@ -6,7 +6,7 @@
 # The kept home folder: /home/hatch on Muse machines (where you are root but HOME may not point there).
 H=${CCRD_HOME:-$([ -d /home/hatch ] && echo /home/hatch || echo "$HOME")}; export HOME=$H; R=$H/claudes-computer
 cd "$H" && { git -C "$R" pull -q 2>/dev/null || git clone -q --depth 1 https://github.com/claudes-computer/claudes-computer "$R"; } || { echo "FAILED: couldn't get the project"; exit 1; }
-export CCRD_INBOX=${CCRD_INBOX:-$H/workspace/imagine_media} CCRD_INBOX_NAME=${CCRD_INBOX_NAME:-Muse}
+export CCRD_TS_SSH=1 CCRD_INBOX=${CCRD_INBOX:-$H/workspace/imagine_media} CCRD_INBOX_NAME=${CCRD_INBOX_NAME:-Muse}
 bash "$R/cloud/keep-in-home.sh" "${1:-muse}" >/dev/null 2>&1
 "$H/computer/start" --update
 "$H/computer/start" report
